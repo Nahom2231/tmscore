@@ -13,6 +13,7 @@ public class Course
             : throw new ArgumentException("Title cannot be empty or whitespace.", nameof(value));
     }
     public int Capacity { get; init; }
+    public int EnrolledCount { get; set; }
 }
 public class Student
 {
