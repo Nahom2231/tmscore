@@ -1,3 +1,4 @@
+using System;
 public class EnrollmentService{
     public EnrollmentRecord ProcessRegistration(Student student, Course course)
     {
@@ -11,7 +12,7 @@ public class EnrollmentService{
         }
         if (course.Capacity <= 0)
         {
-            throw new InvalidOperationException("Course Capacity is full or invalid.");
+            throw new CapacityReachedException(course.Code);
         }
         string standing= student.GPA switch
         {
@@ -24,3 +25,4 @@ public class EnrollmentService{
         return new EnrollmentRecord(student.Id, course.Code, DateTime.UtcNow);
     }
 }
+
